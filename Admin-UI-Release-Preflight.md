@@ -70,3 +70,4 @@ and open the Admin UI on <http://localhost:4200/admin>.
 ### Cluster
 
 * The master node must be indicated with a blue square.
+* End one of the cluster processes (not the master). The terminated node should then be removed from the nodelist. Start up another crateDB process and check that the new process is correctly added to the nodelist.
