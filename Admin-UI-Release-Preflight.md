@@ -51,6 +51,7 @@ and open the Admin UI on <http://localhost:4200/admin>.
 ### Get Started
 
 * Import tweets for testing and and stop it again after ~ 10000 imported tweets
+* The Overview page should have updated the `Total Records` field to reflect this imported data.
 
 ### Console
 
