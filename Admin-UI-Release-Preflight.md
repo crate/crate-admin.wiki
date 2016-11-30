@@ -66,6 +66,17 @@ and open the Admin UI on <http://localhost:4200/admin>.
 ### Tables
 
 * `tweets` table must appear in `Docs Tables` section.
+* Open up `crash` or the Admin UI console in another tab. Run:
+```
+  create table x.test_table(id integer);
+```
+
+Without refreshing the page, check that the new table is added to the list. Run:
+```
+  drop table x.test_table;
+```
+
+Without refreshing the page, check that the new table is removed from the list.
 
 ### Cluster
 
