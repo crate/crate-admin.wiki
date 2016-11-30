@@ -21,15 +21,15 @@ function run_crate() {
 	local JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005"
 	./gradlew installDist && \
       JAVA_OPTS=$JAVA_OPTS ./app/build/install/crate/bin/crate \
-          -Des.cluster.name=admin-ui-test \
-          -Des.discovery.zen.multicast.enabled=false \
-          -Des.discovery.zen.ping.unicast.hosts=localhost:4300 \
-          -Des.network.bind_host=0.0.0.0 \
-          -Des.http.cors.enabled=true \
-          -Des.http.cors.allow-origin="*" \
-          -Des.es.api.enabled=true \
-          -Des.psql.enabled=true \
-          -Des.stats.enabled=true
+          -Ccluster.name=admin-ui-test \
+          -Cdiscovery.zen.multicast.enabled=false \
+          -Cdiscovery.zen.ping.unicast.hosts=localhost:4300 \
+          -Cnetwork.bind_host=0.0.0.0 \
+          -Chttp.cors.enabled=true \
+          -Chttp.cors.allow-origin="*" \
+          -Ces.api.enabled=true \
+          -Cpsql.enabled=true \
+          -Cstats.enabled=true
 }
 ```
 
