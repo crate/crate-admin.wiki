@@ -62,6 +62,8 @@ and open the Admin UI on <http://localhost:4200/admin>.
 * Hit ARROW-UP key in console input field. `SELECT * FROM sys.summits;` must be
   loaded into console. Another ARROW-UP reveals `SELECT * FROM tweets;`
 * Test ARROW-DOWN functionality to test browsing the console history.
+* Uncheck `Show error Trace` in the console options if it is checked. Run `SELECT * incorrect_statement from non.existent_table;` and check that an error message is displayed but *no* error trace is shown.
+* Check `Show error Trace` and run the above statement again. Check that the error trace is output this time.
 
 ### Tables
 
