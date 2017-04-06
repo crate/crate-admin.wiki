@@ -84,3 +84,59 @@ Without refreshing the page, check that the new table is removed from the list.
 
 * The master node must be indicated with a blue square.
 * End one of the cluster processes (not the master). The terminated node should then be removed from the nodelist. Start up another crateDB process and check that the new process is correctly added to the nodelist.
+
+### Results Formatting
+
+Create the results formatting testing table:
+```sql
+CREATE TABLE preflight (
+  bool boolean,
+  str string,
+  i integer,
+  doub double,
+  ip_addr ip,
+  ts timestamp,
+  gp geo_point,
+  gs geo_shape,
+  strs array(string),
+  obj object(strict) as (
+    name string,
+    age integer,
+    location object(strict) as (
+      num integer,
+      street string
+    ),
+    friends array(object(strict) as (age integer, name string)),
+    fav_numbers array(integer)
+  )
+);
+```
+
+Insert the dummy data into the preflight table:
+```sql
+INSERT INTO preflight VALUES (
+  true,
+  3.14,
+  [9.72,47.39],
+  {
+    type = 'Polygon',
+    coordinates = [
+       [ [100.0, 0.0], [101.0, 0.0], [101.0, 1.0], [100.0, 1.0], [100.0, 0.0] ]
+    ]
+  },
+  42,
+  '127.0.0.1',
+  {name = 'Test Subject', age = 24, location = {num = 10, street = 'Nowhere'}, friends = [{name = 'Friend 1', age = 22}, {name = 'Friend 2', age = 31}], fav_numbers = [1, 2, 3, 4, 5]},
+  'hello world',
+  ['hello', 'is', 'it', 'me', 'youre', 'looking', 'for'],
+  '1970-01-01T00:00:00'
+);
+```
+
+And then select this data via:
+```sql
+SELECT * FROM preflight;
+```
+
+Toggle the `Format Results` button and check that the data is formatted correctly. Check that arrays and objects (including nested objects/arrays) can be expanded and collapsed correctly.
+
